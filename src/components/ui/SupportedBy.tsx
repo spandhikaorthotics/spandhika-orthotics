@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { montserrat } from "@/lib/fonts";
+import RotatingTestimonial from "@/components/ui/RotatingTestimonial";
 
 type Supporter = {
   name: string;
@@ -63,16 +64,7 @@ export default function SupportedBy() {
           ))}
         </ul>
 
-        <blockquote className="mx-auto mt-6 max-w-3xl border-t border-border pt-6 text-center">
-          <p className="text-[17px] font-medium leading-relaxed text-primary">
-            &ldquo;There is a need for an affordable, accessible alternative to
-            expensive foreign smart insoles.&rdquo;
-          </p>
-          <cite className="mt-3 block text-sm not-italic text-muted-foreground">
-            Dr. Monica Chhabra &middot; Superintendent Physiotherapist, PGIMER
-            Chandigarh
-          </cite>
-        </blockquote>
+        <RotatingTestimonial />
       </div>
     </section>
   );

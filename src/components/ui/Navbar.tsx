@@ -6,14 +6,16 @@ import { useEffect, useState } from "react";
 export default function Navbar() {
   // State to manage mobile menu visibility
   const [isOpen, setIsOpen] = useState(false);
-  // Transparent over the top of the hero video, solid white once the page scrolls.
+  // Transparent at the very top (over the hero video), solid white as soon as
+  // the page actually scrolls. On the home page the first scroll doesn't move
+  // the page (it reveals the hero heading), so the navbar stays transparent for it.
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 0);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

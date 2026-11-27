@@ -402,28 +402,52 @@
 
 /* ───────────── Redesign: video hero ───────────── */
 .home-hero {
-  /* Full screen; the navbar floats over it (transparent until scrolled). */
+  /* Full screen; the navbar floats over it. The first scroll is captured in
+     HomeVideoHero to fade the heading in without moving the page. */
+  background: #06140f;
+}
+.home-hero-stage {
   height: 100svh;
   min-height: 560px;
-  background: #06140f;
 }
 .hero-shade {
   background:
     radial-gradient(ellipse at center, rgb(6 20 15 / 0.35) 0%, rgb(6 20 15 / 0.65) 100%),
     linear-gradient(180deg, rgb(6 20 15 / 0.35) 0%, rgb(6 20 15 / 0.15) 45%, rgb(6 20 15 / 0.6) 100%);
+  /* Lighter on launch so the video reads clearly; full shade once text shows. */
+  opacity: 0.45;
+  transition: opacity 0.8s ease;
 }
-@keyframes hero-fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+.home-hero[data-revealed] .hero-shade { opacity: 1; }
+
+/* Heading + buttons: hidden until the visitor scrolls. */
 .hero-content > * {
-  animation: hero-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.hero-content > *:nth-child(2) { animation-delay: 0.1s; }
-.hero-content > *:nth-child(3) { animation-delay: 0.2s; }
-.hero-content > *:nth-child(4) { animation-delay: 0.3s; }
+.home-hero[data-revealed] .hero-content > * { opacity: 1; transform: translateY(0); }
+.home-hero[data-revealed] .hero-content > *:nth-child(2) { transition-delay: 0.1s; }
+.home-hero[data-revealed] .hero-content > *:nth-child(3) { transition-delay: 0.2s; }
+.home-hero[data-revealed] .hero-content > *:nth-child(4) { transition-delay: 0.3s; }
+.home-hero[data-revealed] .hero-actions { pointer-events: auto; }
+
+/* Rotating clinician quote under "Supported by". */
+@keyframes rt-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.rt-fade-in { animation: rt-fade-in 0.7s ease both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-content > * { animation: none; }
+  .hero-content > *,
+  .hero-shade { transition: none; }
+  .hero-content > * { opacity: 1; transform: none; }
+  .hero-actions { pointer-events: auto; }
+  .hero-shade { opacity: 1; }
+  .rt-fade-in { animation: none; }
 }
 
 /* ───────────── Redesign: animated waitlist gradient ───────────── */

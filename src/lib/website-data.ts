@@ -121,7 +121,6 @@ Company: About Us, Our Mission, LinkedIn
 Legal: Privacy Policy, Terms of Service, Return Policy
 
 © 2026 Spandhika Orthotics. All rights reserved.
-Launching 2026 · Be first to know
 
 ---
 

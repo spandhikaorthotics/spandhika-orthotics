@@ -555,12 +555,6 @@ export default function Footer() {
             © {new Date().getFullYear()} Spandhika Orthotics. All rights
             reserved.
           </p>
-          <p
-            className="text-[12px]"
-            style={{ color: "color-mix(in oklab, white 20%, transparent)" }}
-          >
-            Launching 2026 · Be first to know
-          </p>
         </div>
       </div>
     </footer>

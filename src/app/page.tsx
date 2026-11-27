@@ -36,8 +36,8 @@ export default function Home() {
         <HowItWorks />
         <AppPreview />
         <InsoleToInsight />
-        <Testimonials />
         <OurStory />
+        <Testimonials />
         {/* <OrthoticsRange /> */}
         {/* <VideoSection /> */}
         {/* <Problem /> */}
