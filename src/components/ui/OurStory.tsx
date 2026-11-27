@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { Quote } from "lucide-react";
+import { Quote, Target, Telescope } from "lucide-react";
 import { montserrat } from "@/lib/fonts";
 
 type Founder = {
@@ -107,22 +107,79 @@ export default function OurStory() {
           <p className="mt-3 text-sm text-muted-foreground">Every step tells a story. Let&apos;s listen.</p>
         </div>
 
-        {/* Mission & vision */}
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
-          <div className="rounded-2xl bg-secondary p-7 sm:p-9">
-            <p className="lv-label">Our mission</p>
-            <p className="mt-4 text-lg font-medium leading-relaxed text-primary sm:text-xl">
+        {/* Mission & vision: two contrasting feature cards */}
+        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:mt-20">
+          {/* Mission: deep green card */}
+          <article className="hover-lift group relative isolate overflow-hidden rounded-3xl bg-primary p-8 text-primary-foreground shadow-[0_20px_50px_-24px_color-mix(in_oklab,var(--primary)_70%,transparent)] sm:p-10">
+            <span
+              aria-hidden="true"
+              className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full opacity-30 blur-3xl"
+              style={{ background: "var(--brand-green)" }}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute right-6 top-4 -z-10 select-none text-[96px] font-bold leading-none text-white/[0.07] sm:text-[120px]"
+            >
+              01
+            </span>
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20">
+              <Target className="h-7 w-7" aria-hidden="true" />
+            </span>
+            <p className="mt-7 text-[12px] font-semibold uppercase tracking-[0.2em] text-white/70">Our mission</p>
+            <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-[28px]">
+              Foot analysis for everyone.
+            </h3>
+            <p className="mt-4 text-[16px] leading-relaxed text-white/85 sm:text-[17px]">
               Make simple foot analysis something anybody can do for themselves, by themselves — and give doctors
               continuous, actionable data to act on their patients sooner.
             </p>
-          </div>
-          <div className="rounded-2xl bg-secondary p-7 sm:p-9">
-            <p className="lv-label">Our vision</p>
-            <p className="mt-4 text-lg font-medium leading-relaxed text-primary sm:text-xl">
-              Help people fight foot pain through self-help foot monitoring — &ldquo;like a Fitbit, for your
-              feet.&rdquo;
+            <ul className="mt-7 flex flex-wrap gap-2">
+              {["Self-led monitoring", "Continuous clinical data"].map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white/90 ring-1 ring-white/15"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          {/* Vision: light card */}
+          <article className="hover-lift group relative isolate overflow-hidden rounded-3xl bg-card p-8 ring-1 ring-border shadow-[0_20px_50px_-30px_color-mix(in_oklab,var(--primary)_45%,transparent)] sm:p-10">
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-20 -left-16 -z-10 h-56 w-56 rounded-full opacity-25 blur-3xl"
+              style={{ background: "var(--brand-green)" }}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute right-6 top-4 -z-10 select-none text-[96px] font-bold leading-none text-[color-mix(in_oklab,var(--primary)_7%,transparent)] sm:text-[120px]"
+            >
+              02
+            </span>
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary text-primary ring-1 ring-border">
+              <Telescope className="h-7 w-7" aria-hidden="true" />
+            </span>
+            <p className="lv-label mt-7">Our vision</p>
+            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-primary sm:text-[28px]">
+              A Fitbit, for your feet.
+            </h3>
+            <p className="lv-copy mt-4 text-[16px] leading-relaxed sm:text-[17px]">
+              Help people fight foot pain through self-help foot monitoring — everyday insight from every step, long
+              before pain arrives.
             </p>
-          </div>
+            <ul className="mt-7 flex flex-wrap gap-2">
+              {["Everyday wear", "Early warning", "Pain prevention"].map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full bg-secondary px-3.5 py-1.5 text-[13px] font-medium text-primary ring-1 ring-border"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
       </div>
     </section>

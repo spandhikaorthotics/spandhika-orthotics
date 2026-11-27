@@ -1,84 +1,33 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Activity, Share2, TrendingUp, type LucideIcon } from "lucide-react";
 import { montserrat } from "@/lib/fonts";
-import BalanceTrend from "./BalanceTrend";
 
-const tabs: { label: string; icon: LucideIcon; copy: string }[] = [
+const tabs: { label: string; icon: LucideIcon; copy: string; image: string; alt: string }[] = [
   {
     label: "Daily summary",
     icon: Activity,
     copy: "Your pressure, balance and activity, brought together in a clear daily picture.",
+    image: "/app/daily-summary.png",
+    alt: "SAARTHI app Daily Summary screen showing 8,732 steps, 52:48 walking balance, 38.2 kPa average foot pressure and today's foot pressure map",
   },
   {
     label: "Balance trends",
     icon: TrendingUp,
     copy: "See how your walking changes over time, rather than relying on a single day's snapshot.",
+    image: "/app/balance-trends.png",
+    alt: "SAARTHI app Balance Trends screen showing a 7-day walking balance chart and foot pressure and step count trends",
   },
   {
     label: "Share insights",
     icon: Share2,
     copy: "Bring your walking history into the conversation with your clinician.",
+    image: "/app/share-insights.png",
+    alt: "SAARTHI app Share Insights screen with a walking insights report that can be shared as an image, PDF or link",
   },
 ];
-
-const dailyStats = [
-  ["Walking balance", "52 : 48", "Left : Right"],
-  ["Steps", "8,732", "steps today"],
-  ["Foot pressure", "38.2", "kPa"],
-];
-
-function PhoneContent({ active }: { active: number }) {
-  if (active === 0) {
-    return (
-      <>
-        <h3 className="mt-5 text-2xl font-semibold text-primary">Daily summary</h3>
-        <p className="mt-3 text-sm text-muted-foreground">Today · 2:34 PM</p>
-        <div className="mt-6 divide-y divide-border">
-          {dailyStats.map(([label, value, unit]) => (
-            <div key={label} className="py-4">
-              <p className="text-sm text-muted-foreground">{label}</p>
-              <p className="mt-1 text-2xl font-semibold text-primary">{value}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{unit}</p>
-            </div>
-          ))}
-        </div>
-        <span className="spx-tag mt-auto inline-block self-start">Illustrative readings</span>
-      </>
-    );
-  }
-
-  if (active === 1) {
-    return (
-      <>
-        <h3 className="mt-5 text-2xl font-semibold text-primary">Your balance</h3>
-        <p className="mt-3 text-[17px] text-muted-foreground">A week at a glance</p>
-        <div className="flex flex-1 flex-col justify-center">
-          <BalanceTrend />
-        </div>
-        <p className="text-[17px] leading-relaxed text-muted-foreground">
-          Notice patterns. Follow changes over time.
-        </p>
-      </>
-    );
-  }
-
-  return (
-    <>
-      <h3 className="mt-5 text-2xl font-semibold text-primary">Your walking report</h3>
-      <Share2 className="mx-auto my-10 h-14 w-14 text-primary" aria-hidden="true" />
-      <div className="divide-y divide-border">
-        {["Foot pressure", "Balance history", "Walking patterns"].map((item) => (
-          <p key={item} className="py-4 text-[17px] text-foreground">
-            {item}
-          </p>
-        ))}
-      </div>
-      <p className="mt-auto text-sm text-muted-foreground">A clearer conversation about your care.</p>
-    </>
-  );
-}
 
 export default function AppPreview() {
   const [active, setActive] = useState(0);
@@ -132,12 +81,22 @@ export default function AppPreview() {
           aria-labelledby={`app-tab-${active}`}
           className="flex min-h-[420px] flex-col items-center justify-center"
         >
-          <div className="phone-preview">
-            <span className="phone-speaker" aria-hidden="true" />
-            <p className="mt-8 text-sm font-semibold text-primary">SAARTHI</p>
-            <div key={active} className="lv-swap flex flex-1 flex-col">
-              <PhoneContent active={active} />
-            </div>
+          {/* All three screens are stacked and crossfaded, so switching tabs is instant. */}
+          <div className="relative aspect-[699/1409] w-full max-w-[260px] drop-shadow-[0_30px_40px_rgb(6_20_15/0.28)] sm:max-w-[285px]">
+            {tabs.map((tab, i) => (
+              <Image
+                key={tab.image}
+                src={tab.image}
+                alt={tab.alt}
+                fill
+                sizes="(min-width: 640px) 285px, 260px"
+                priority={i === 0}
+                aria-hidden={active !== i}
+                className={`object-contain transition-opacity duration-500 ease-out ${
+                  active === i ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
           </div>
           <p className="mt-5 text-sm">Illustrative app preview</p>
         </div>
