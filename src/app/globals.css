@@ -758,3 +758,172 @@
   .article-prose :where(li) { margin-top: 0.35rem; }
   .article-prose :where(li)::marker { color: var(--brand-green); }
 }
+
+/* ============ What Saarthi measures — ported from the Lovable design ============ */
+.spx-tech {
+  --spx-accent: var(--primary);
+  --spx-border: color-mix(in oklab, var(--primary) 16%, transparent);
+  --shadow-soft: 0 20px 50px -25px color-mix(in oklab, var(--primary) 35%, transparent);
+  --status-background: oklch(0.95 0.055 95);
+  --status-foreground: oklch(0.35 0.055 85);
+  --status-border: oklch(0.48 0.07 85);
+  background: var(--secondary);
+  color: var(--foreground);
+}
+.spx-mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.spx-dim { color: var(--muted-foreground); }
+.spx-accent { color: var(--spx-accent); }
+.spx-display { font-weight: 600; color: var(--foreground); }
+
+.spx-stage {
+  position: relative;
+  border-radius: 2rem;
+  overflow: hidden;
+  min-height: 360px;
+  background-color: var(--card);
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border: 1px solid var(--border);
+}
+@media (min-width: 1024px) { .spx-stage { min-height: 460px; } }
+.spx-glow {
+  position: absolute;
+  inset: 20% 15%;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--primary) 22%, transparent);
+  filter: blur(120px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+.spx-panel {
+  position: absolute;
+  inset: 20px;
+  border-radius: 24px;
+  background: color-mix(in oklab, var(--card) 94%, var(--primary));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.spx-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.spx-head i { display: block; width: 8px; height: 8px; border-radius: 9999px; }
+.spx-dot { width: 7px; height: 7px; border-radius: 9999px; background: var(--spx-accent); }
+
+.spx-swap { animation: spx-in 420ms ease-out both; }
+@keyframes spx-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* accordion */
+.spx-item { border-bottom: 1px solid var(--border); position: relative; }
+.spx-item::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: var(--spx-accent);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.spx-item.is-active::before { opacity: 0.7; }
+.spx-item button:focus-visible { outline: 2px solid var(--spx-accent); outline-offset: 4px; }
+.spx-ico {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  transition: all 300ms ease;
+}
+.spx-title { color: var(--foreground); transition: color 300ms ease; }
+.spx-chev { color: var(--muted-foreground); transition: transform 350ms ease, color 300ms ease; }
+.spx-item.is-active .spx-ico {
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  color: var(--spx-accent);
+  border-color: var(--primary);
+}
+.spx-item.is-active .spx-title,
+.spx-item.is-active .spx-chev { color: var(--spx-accent); }
+.spx-item.is-active .spx-chev { transform: rotate(180deg); }
+.spx-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0.7;
+  transition: grid-template-rows 400ms ease, opacity 400ms ease;
+}
+.spx-item.is-active .spx-collapse { grid-template-rows: 1fr; opacity: 1; }
+
+/* visual bits */
+.spx-card { border-radius: 16px; padding: 14px; background: var(--card); border: 1px solid var(--border); }
+.spx-bar {
+  height: 4px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  overflow: hidden;
+  display: block;
+}
+.spx-bar > span { display: block; height: 100%; border-radius: 9999px; background: var(--primary); }
+.spx-pill {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--status-foreground);
+  border: 1px solid var(--status-border);
+  background: var(--status-background);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+/* micro animations (Lovable CSS) */
+.spx-pulse { animation: spx-p 3.2s ease-in-out infinite; }
+@keyframes spx-p { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+.spx-breathe { animation: spx-b 6s ease-in-out infinite; transform-origin: center; }
+@keyframes spx-b { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
+.spx-float { animation: spx-f 7s ease-in-out infinite; }
+@keyframes spx-f { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.spx-draw { stroke-dasharray: 400; stroke-dashoffset: 400; animation: spx-d 1.6s ease-out forwards; }
+@keyframes spx-d { to { stroke-dashoffset: 0; } }
+
+/* Replacements for the framer-motion animations in the Lovable version */
+.spx-cadence { height: 22%; animation: spx-cad 1.05s ease-in-out infinite; }
+@keyframes spx-cad { 0% { height: 22%; } 50% { height: 100%; } 100% { height: 34%; } }
+.spx-footstep { animation: spx-step 2.6s ease-in-out infinite; }
+@keyframes spx-step { 0% { opacity: 0; } 33%, 66% { opacity: 1; } 100% { opacity: 0.25; } }
+.spx-blink { animation: spx-blink 2.2s ease-in-out infinite; }
+@keyframes spx-blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+.spx-grow { animation: spx-grow 1.2s ease-out both; }
+@keyframes spx-grow { from { width: 0; } }
+.spx-sway { animation: spx-sway 5s ease-in-out infinite; }
+@keyframes spx-sway {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(18px, -14px); }
+  50% { transform: translate(-12px, 10px); }
+  75% { transform: translate(8px, -6px); }
+}
+
+@media (max-width: 767px) {
+  .spx-glow { filter: blur(60px); opacity: 0.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spx-pulse, .spx-breathe, .spx-float, .spx-draw, .spx-swap,
+  .spx-cadence, .spx-footstep, .spx-blink, .spx-grow, .spx-sway { animation: none; }
+  .spx-draw { stroke-dashoffset: 0; }
+  .spx-cadence { height: 60%; }
+}
