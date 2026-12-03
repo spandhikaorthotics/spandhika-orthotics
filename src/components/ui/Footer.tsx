@@ -1,50 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
 import Image from "next/image";
-import { Turnstile } from "nextjs-turnstile";
 import { montserrat } from "@/lib/fonts";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [token, setToken] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (!email || loading || !token) {
-      if (!token) setErrorMessage("Please complete the security check.");
-      return;
-    }
-
-    setLoading(true);
-    setErrorMessage("");
-    try {
-      const res = await fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, token }),
-      });
-
-      const data = await res.json();
-
-      if (res.ok || res.status === 409) {
-        setSubmitted(true);
-        setEmail("");
-      } else if (res.status === 429) {
-        setErrorMessage(data.error || "Too many requests. Please try again in a minute.");
-      } else {
-        setErrorMessage(data.error || "Something went wrong. Please try again.");
-      }
-    } catch {
-      setErrorMessage("Network error. Please check your connection.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <footer className={`${montserrat.className} relative overflow-hidden bg-[var(--primary)]`}>
       {/* Ambient glows */}
@@ -75,20 +34,14 @@ export default function Footer() {
       />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* ── BIG CTA BAND ── */}
+        {/* ── HEADLINE BAND ── */}
         <div
           className="py-16 sm:py-20 lg:py-24 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10 border-b"
           style={{ borderColor: "color-mix(in oklab, white 10%, transparent)" }}
         >
           <div className="max-w-xl">
-            <p
-              className="label-caps text-[11px] mb-4"
-              style={{ color: "var(--tertiary-fixed-dim)" }}
-            >
-              Be first in line
-            </p>
             <h2 className="text-[36px] sm:text-[48px] lg:text-[56px] font-bold tracking-tight leading-[1.06] text-white">
-              Hearing every step
+              Every step tells a story.
             </h2>
             <p
               className="mt-4 text-[15px] leading-relaxed"
@@ -99,117 +52,8 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Newsletter form */}
+          {/* Contact options */}
           <div className="flex flex-col gap-3 w-full max-w-sm lg:max-w-xs shrink-0">
-            {submitted ? (
-              <div
-                className="flex items-center gap-3 rounded-2xl px-5 py-4"
-                style={{
-                  background:
-                    "color-mix(in oklab, var(--tertiary-fixed) 15%, transparent)",
-                  border:
-                    "1px solid color-mix(in oklab, var(--tertiary-fixed) 30%, transparent)",
-                }}
-              >
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ background: "var(--tertiary-fixed-dim)" }}
-                />
-                <span className="text-[14px] font-medium text-white">
-                  You&apos;re on the list. We&apos;ll be in touch.
-                </span>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} className="flex flex-col gap-2.5">
-                <div
-                  className="flex items-center rounded-2xl p-1.5 transition-all"
-                  style={{
-                    background: "color-mix(in oklab, white 8%, transparent)",
-                    border:
-                      "1px solid color-mix(in oklab, white 12%, transparent)",
-                  }}
-                >
-                  <input
-                    type="email"
-                    required
-                    id="waitlist-email"
-                    disabled={loading}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="your@email.com"
-                    className="min-w-0 flex-1 bg-transparent px-3 py-2 text-[14px] text-white focus:outline-none placeholder:opacity-40 disabled:opacity-50"
-                  />
-                  <button
-                    type="submit"
-                    disabled={loading || !token}
-                    className="px-4 py-2 rounded-xl text-[13px] font-semibold transition-all shrink-0 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-75 disabled:cursor-not-allowed"
-                    style={{
-                      background: "var(--tertiary-fixed-dim)",
-                      color: "var(--primary)",
-                    }}
-                  >
-                    {loading ? (
-                      <>
-                        <svg
-                          className="animate-spin h-3.5 w-3.5 text-[var(--primary)]"
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          ></circle>
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                          ></path>
-                        </svg>
-                        <span>Joining...</span>
-                      </>
-                    ) : (
-                      "Join waitlist →"
-                    )}
-                  </button>
-                </div>
-
-                {/* Cloudflare Turnstile Verification Box */}
-                <div className="mt-0.5">
-                  <Turnstile
-                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-                    onSuccess={(t) => {
-                      setToken(t);
-                      setErrorMessage("");
-                    }}
-                    onExpire={() => setToken(null)}
-                    onError={() => setErrorMessage("Security verification failed. Please refresh.")}
-                    theme="dark"
-                  />
-                </div>
-
-                {/* Error Message Display */}
-                {errorMessage ? (
-                  <p className="text-[12px] px-1 text-red-400">
-                    {errorMessage}
-                  </p>
-                ) : (
-                  <p
-                    className="text-[11px] px-1"
-                    style={{
-                      color: "color-mix(in oklab, white 35%, transparent)",
-                    }}
-                  >
-                    No spam. Launching 2026.
-                  </p>
-                )}
-              </form>
-            )}
-
             {/* ── CONTACT OPTIONS BLOCK ── */}
             <div className="flex flex-col gap-2 mt-1">
               {/* Email contact */}

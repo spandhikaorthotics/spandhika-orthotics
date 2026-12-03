@@ -109,8 +109,8 @@ Whether you're looking to integrate SAARTHI into your clinical practice, or need
 Contact form categories: Sales & Partnership, Support & Help
 Interest options: Purchasing SAARTHI, Bulk / Enterprise Order, Partnership Program, Requesting a Demo, Other
 
-## Waitlist CTA
-Hearing every step — Join the waitlist and be among the first to experience SAARTHI — smart insoles that listen to how you walk. No spam. Launching 2026.
+## Footer headline
+Every step tells a story. Join the waitlist and be among the first to experience SAARTHI — smart insoles that listen to how you walk.
 
 ## Footer
 Smart orthotic insoles that map pressure and improve every step.

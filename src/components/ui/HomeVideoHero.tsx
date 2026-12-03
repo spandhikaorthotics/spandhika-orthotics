@@ -9,7 +9,9 @@ import { montserrat } from "@/lib/fonts";
  *
  * - On load only the video is visible. The visitor's first scroll does not
  *   move the page: it is caught and used to fade the heading and buttons in.
- *   After that the page scrolls normally.
+ *   After that the page scrolls normally. Back at the very top, one scroll
+ *   up hides the heading again (only a scroll that starts at the top counts,
+ *   so arriving at the top doesn't hide it by accident).
  * - Clicking anywhere on the hero (outside the buttons) pauses / resumes the
  *   video. There is no visible play/pause control.
  */
@@ -25,11 +27,14 @@ export default function HomeVideoHero() {
     videoRef.current?.play().catch(() => {});
 
     const GESTURE_GAP_MS = 250; // a pause this long ends one wheel/trackpad gesture
-    const MIN_LOCK_MS = 600; // keep the page still at least this long after the reveal
+    const MIN_LOCK_MS = 600; // keep the page still at least this long after a reveal/hide
     let lockUntil = 0;
-    let wheelIdle = 0;
+    let gestureIdle = 0;
+    let gestureActive = false;
+    let gestureStartedAtTop = false;
     let touching = false;
     let touchLocked = false;
+    let touchStartedAtTop = false;
     let touchY = 0;
 
     const reveal = () => {
@@ -37,36 +42,61 @@ export default function HomeVideoHero() {
       revealedRef.current = true;
       setRevealed(true);
     };
+    const hide = () => {
+      if (!revealedRef.current) return;
+      revealedRef.current = false;
+      setRevealed(false);
+    };
 
-    // Should this scroll attempt be swallowed (it is the first scroll)?
-    const shouldCapture = () => !revealedRef.current && window.scrollY <= 0;
+    const atTop = () => window.scrollY <= 0;
+    // First scroll down at the top: swallow it and show the heading.
+    const shouldReveal = () => !revealedRef.current && atTop();
+    // Scroll up at the top, in a gesture that *started* at the top (so the
+    // scroll that brings you back up doesn't count): hide the heading again.
+    const shouldHide = (startedAtTop: boolean) => revealedRef.current && atTop() && startedAtTop;
 
     const onWheel = (e: WheelEvent) => {
-      const locked = performance.now() < lockUntil;
-      if (e.deltaY > 0 && shouldCapture()) {
-        reveal();
-        lockUntil = performance.now() + MIN_LOCK_MS;
-      } else if (!locked) {
-        return;
+      const now = performance.now();
+      if (!gestureActive) {
+        gestureActive = true;
+        gestureStartedAtTop = atTop();
       }
-      // Swallow this event and the rest of the same gesture (trackpad momentum).
-      e.preventDefault();
-      window.clearTimeout(wheelIdle);
-      wheelIdle = window.setTimeout(() => {
+      window.clearTimeout(gestureIdle);
+      gestureIdle = window.setTimeout(() => {
+        gestureActive = false;
         lockUntil = 0;
       }, GESTURE_GAP_MS);
-      lockUntil = Math.max(lockUntil, performance.now() + GESTURE_GAP_MS);
+
+      if (e.deltaY > 0 && shouldReveal()) {
+        reveal();
+        lockUntil = now + MIN_LOCK_MS;
+      } else if (e.deltaY < 0 && shouldHide(gestureStartedAtTop)) {
+        hide();
+        lockUntil = now + MIN_LOCK_MS;
+      }
+
+      // Swallow the rest of the same gesture (trackpad momentum) after a toggle.
+      if (now < lockUntil) {
+        e.preventDefault();
+        lockUntil = Math.max(lockUntil, now + GESTURE_GAP_MS);
+      }
     };
 
     const onTouchStart = (e: TouchEvent) => {
       touching = true;
+      touchStartedAtTop = atTop();
       touchY = e.touches[0]?.clientY ?? 0;
     };
     const onTouchMove = (e: TouchEvent) => {
       if (!touching) return;
-      const swipingUp = (e.touches[0]?.clientY ?? 0) < touchY; // finger up = page down
-      if (swipingUp && shouldCapture()) {
+      const y = e.touches[0]?.clientY ?? 0;
+      if (y < touchY && shouldReveal()) {
+        // finger moving up = page down
         reveal();
+        touchLocked = true;
+      } else if (y > touchY && shouldHide(touchStartedAtTop)) {
+        // finger moving down = page up
+        hide();
         touchLocked = true;
       }
       if (touchLocked) e.preventDefault(); // keep still until this touch ends
@@ -78,11 +108,13 @@ export default function HomeVideoHero() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
-      const scrollKeys = ["ArrowDown", "PageDown", " ", "Spacebar"];
-      if (scrollKeys.includes(e.key) && shouldCapture()) {
+      if (target?.closest("input, textarea, select, button, a, [contenteditable='true']")) return;
+      if (["ArrowDown", "PageDown", " ", "Spacebar"].includes(e.key) && shouldReveal()) {
         e.preventDefault();
         reveal();
+      } else if (["ArrowUp", "PageUp", "Home"].includes(e.key) && shouldHide(true)) {
+        e.preventDefault();
+        hide();
       }
     };
 
@@ -108,7 +140,7 @@ export default function HomeVideoHero() {
       window.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll);
-      window.clearTimeout(wheelIdle);
+      window.clearTimeout(gestureIdle);
     };
   }, []);
 
