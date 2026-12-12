@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useSessionState } from "@/lib/use-session-state";
 import { Turnstile } from "nextjs-turnstile";
 import {
   BatteryCharging,
@@ -143,7 +144,7 @@ function WaitlistForm() {
 }
 
 export default function WaitlistFaq() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useSessionState("faq-open", 0);
 
   return (
     <section

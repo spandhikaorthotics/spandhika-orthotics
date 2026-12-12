@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteShell } from "@/components/site/SiteChrome";
+import BackLink from "@/components/site/BackLink";
 import TechnologySection from "@/components/ui/TechnologySection";
 
 export const metadata: Metadata = {
@@ -40,12 +41,12 @@ export default function WhatSaarthiMeasuresPage() {
             >
               Join the waitlist
             </Link>
-            <Link
-              href="/"
+            <BackLink
+              fallbackHref="/"
               className="rounded-xl border border-white/40 px-7 py-3.5 text-sm font-medium transition-colors duration-200 hover:bg-white/10"
             >
               Back to home
-            </Link>
+            </BackLink>
           </div>
         </div>
       </section>

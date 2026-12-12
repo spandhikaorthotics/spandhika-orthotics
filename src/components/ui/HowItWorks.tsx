@@ -104,10 +104,10 @@ export default function HowItWorks() {
             <p className="lv-copy mt-3">
               Fits inside the shoes you already wear, with support where your feet need it.
             </p>
-            <div className="relative mt-auto h-48 pt-5">
+            <div className="relative mx-auto mt-auto h-[182px] w-[95%] pt-5">
               <Image
-                src="/insole-sliding.png"
-                alt="Saarthi smart insole sliding into a shoe"
+                src="/sneakerwithinsole-cutout.png"
+                alt="SAARTHI smart insole with glowing sensors sliding into a mint-green sneaker"
                 fill
                 sizes="(min-width: 768px) 30vw, 90vw"
                 className="object-contain"

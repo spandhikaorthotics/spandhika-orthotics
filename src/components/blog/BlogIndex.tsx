@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useSessionState } from "@/lib/use-session-state";
 import BlogCard from "@/components/blog/BlogCard";
 import { listedPosts } from "@/lib/blog";
 
 const categories = ["All", ...Array.from(new Set(listedPosts.map((p) => p.category)))];
 
 export default function BlogIndex() {
-  const [active, setActive] = useState("All");
+  const [active, setActive] = useSessionState("blog-filter", "All");
   const posts = active === "All" ? listedPosts : listedPosts.filter((p) => p.category === active);
   // Feature the first article only on the unfiltered view.
   const featured = active === "All" ? posts[0] : undefined;

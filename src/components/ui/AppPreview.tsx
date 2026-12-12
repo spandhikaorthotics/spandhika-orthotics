@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useSessionState } from "@/lib/use-session-state";
 import { Activity, Share2, TrendingUp, type LucideIcon } from "lucide-react";
 import { montserrat } from "@/lib/fonts";
 
@@ -30,7 +30,7 @@ const tabs: { label: string; icon: LucideIcon; copy: string; image: string; alt:
 ];
 
 export default function AppPreview() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useSessionState("app-preview-tab", 0);
 
   return (
     <section id="app" className={`${montserrat.className} lv-theme app-band scroll-mt-24 py-16 lg:py-20`}>

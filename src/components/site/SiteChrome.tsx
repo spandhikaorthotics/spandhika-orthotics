@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { montserrat } from "@/lib/fonts";
+import BackLink from "@/components/site/BackLink";
 
 /** Sticky header shared by all sub-pages (audience, company, legal, blog). */
 export function SiteHeader({
@@ -21,14 +22,14 @@ export function SiteHeader({
           <Image src="/SO_Logo.png" alt="Spandhika Orthotics" width={48} height={48} className="h-11 w-auto object-contain" priority />
         </Link>
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href={backHref}
+          <BackLink
+            fallbackHref={backHref}
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{backLabel}</span>
             <span className="sm:hidden">{backShort}</span>
-          </Link>
+          </BackLink>
           <Link
             href="/#waitlist"
             className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"

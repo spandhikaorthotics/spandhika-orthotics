@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useSessionState } from "@/lib/use-session-state";
 import { Turnstile } from "nextjs-turnstile";
 import { AlertCircle, ArrowRight, Check, ChevronDown, Clock, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import { montserrat } from "@/lib/fonts";
@@ -157,7 +158,7 @@ const initialSupportData = {
 };
 
 export default function ContactUs() {
-  const [tab, setTab] = useState<"sales" | "support">("sales");
+  const [tab, setTab] = useSessionState<"sales" | "support">("contact-tab", "sales");
   
   // 2. Add Turnstile token state (used for both forms)
   const [token, setToken] = useState<string | null>(null);

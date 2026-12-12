@@ -9,7 +9,8 @@
  * dependency is needed. Layout, copy and numbers match the preview.
  */
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
+import { useSessionState } from "@/lib/use-session-state";
 import {
   Activity,
   AlertCircle,
@@ -440,7 +441,7 @@ const FEATURES = [
 ];
 
 export default function TechnologySection() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useSessionState("measures-item", 0);
   const Visual = FEATURES[active].Visual;
 
   return (

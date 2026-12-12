@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import BackLink from "@/components/site/BackLink";
 import { ArrowLeft } from "lucide-react";
 
 export default function ComingSoonPage() {
@@ -15,13 +15,13 @@ export default function ComingSoonPage() {
           development and will be available soon.
         </p>
 
-        <Link
-          href="/"
+        <BackLink
+          fallbackHref="/"
           className="mt-8 inline-flex items-center gap-2 rounded-lg bg-black px-6 py-3 text-sm font-medium text-white transition-all duration-200 hover:bg-gray-800 hover:scale-105"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Homepage
-        </Link>
+        </BackLink>
       </div>
     </main>
   );

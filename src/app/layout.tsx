@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 import ScrollProgress from "@/components/ui/ScrollProgress";
+import NavigationTracker from "@/components/site/NavigationTracker";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -85,6 +86,7 @@ export default function RootLayout({
       {/* Add font-sans here to make Manrope the global default */}
       <body className="min-h-full flex flex-col font-sans">
         <ScrollProgress />
+        <NavigationTracker />
         {children}
         <Analytics />
         <SpeedInsights />
